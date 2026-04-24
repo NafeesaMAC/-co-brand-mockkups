@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HumanEdge × Twin Health — Co-Brand Lockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #EFEEEB; font-family: 'Manrope', sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+// ─── BRAND TOKENS ───────────────────────────────────────────────────────────
+const TW = {
+  navy:    '#2B2466',  // exact app background
+  magenta: '#C13B7C',  // CTA button
+  coral:   '#F05A3A',  // heart top-left
+  blue:    '#2563EB',  // heart top-right (dominant)
+  green:   '#5DB85A',  // heart bottom-right
+  purple:  '#9B2275',  // heart bottom
+};
+
+const HE = {
+  black: '#1A1A1A',
+  mid:   '#555',
+  light: '#999',
+};
+
+// ─── HUMANEDGE MARK ─────────────────────────────────────────────────────────
+// LEFT-slanting H (\ direction — top shifts LEFT, bottom shifts RIGHT).
+// Two thick parallel diagonal pillars forming the H legs.
+// ONE curved swoosh cuts from left to right across the full mark.
+function HEMark({ size = 48, color = '#1A1A1A', bg = 'white' }) {
+  // viewBox: 0 0 100 100
+  // LEFT slant: each pillar leans like \
+  //   top is further LEFT, bottom is further RIGHT
+  //
+  // Left pillar:  TL(6,4)  TR(26,4)  BR(36,96)  BL(16,96)
+  // Right pillar: TL(52,4) TR(72,4)  BR(82,96)  BL(62,96)
+  //
+  // Inner edges (for crossbar):
+  //   Left pillar inner (right edge): top x=26, bottom x=36  → at y=50: x≈31
+  //   Right pillar inner (left edge): top x=52, bottom x=62  → at y=50: x≈57
+  //
+  // Crossbar top (y=44): left=30, right=56
+  // Crossbar bot (y=58): left=32, right=58
+  //
+  // Swoosh: single smooth curve from left edge → right edge,
+  //   traveling roughly left-to-right with a gentle upward arc.
+
+  // RIGHT-slanting H (/ direction — top shifts RIGHT, bottom shifts LEFT)
+  // Left pillar:  TL(16,4)  TR(36,4)  BR(26,96)  BL(6,96)
+  // Right pillar: TL(62,4)  TR(82,4)  BR(72,96)  BL(52,96)
+  // Crossbar connects inner edges at mid-height:
+  //   left inner (right edge of left pillar):  y=44→x≈32,  y=58→x≈30
+  //   right inner (left edge of right pillar): y=44→x≈58,  y=58→x≈56
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      {/* ── LEFT PILLAR — right-slanting / ── */}
+      <polygon points="16,4 36,4 26,96 6,96" fill={color}/>
+
+      {/* ── RIGHT PILLAR — right-slanting / ── */}
+      <polygon points="62,4 82,4 72,96 52,96" fill={color}/>
+
+      {/* ── CROSSBAR — connects inner edges at mid-height ── */}
+      <polygon points="32,44 58,44 56,58 30,58" fill={color}/>
+
+      {/* ── ONE CURVED SWOOSH ──
+           Single smooth bezier band sweeping left → right across the full mark.
+           Gentle upward arc — the motion signature of the HumanEdge mark. */}
+      <path
+        d="M -2,64  C 18,58  50,52  102,44
+           L 102,55  C 50,63  18,69  -2,75 Z"
+        fill={bg}
+      />
+
+    </svg>
+  );
+}
+
+// ─── TWIN HEALTH HEART MARK ──────────────────────────────────────────────────
+// Faithful recreation from app screenshots:
+// Heart shape with coral arc (top-left), large blue circle (dominant, top-right),
+// small green shape (bottom-right of heart), magenta bottom-center.
+function TwinMark({ size = 48 }) {
+  const uid = Math.random().toString(36).slice(2,8);
+  const hcId = `thc_${uid}`;
+  return (
+    <svg width={size} height={size * 0.96} viewBox="0 0 100 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id={hcId}>
+          {/* Heart silhouette */}
+          <path d="M50 88 C50 88 6 62 6 34 C6 18 18 8 34 8 C42 8 48 12 50 17 C52 12 58 8 66 8 C82 8 94 18 94 34 C94 62 50 88 50 88Z"/>
+        </clipPath>
+      </defs>
+      {/* Heart base — coral/red fills left side */}
+      <path d="M50 88 C50 88 6 62 6 34 C6 18 18 8 34 8 C42 8 48 12 50 17 C52 12 58 8 66 8 C82 8 94 18 94 34 C94 62 50 88 50 88Z" fill={TW.coral}/>
+      {/* Large blue circle — dominant, top-right quadrant */}
+      <circle cx="63" cy="28" r="30" fill={TW.blue} clipPath={`url(#${hcId})`}/>
+      {/* Magenta bottom-center */}
+      <ellipse cx="46" cy="72" rx="22" ry="20" fill={TW.purple} clipPath={`url(#${hcId})`}/>
+      {/* Green — bottom-right area */}
+      <ellipse cx="68" cy="66" rx="18" ry="16" fill={TW.green} clipPath={`url(#${hcId})`}/>
+    </svg>
+  );
+}
+
+// ─── WORDMARKS ───────────────────────────────────────────────────────────────
+function HEWordmark({ size = 15, color = '#1A1A1A', subColor = '#888' }) {
+  return (
+    <div style={{ fontFamily: 'Manrope', lineHeight: 1.2 }}>
+      <div style={{ fontSize: size, fontWeight: 800, color, letterSpacing: '-0.02em' }}>Humanedge</div>
+      <div style={{ fontSize: size * 0.65, fontWeight: 500, color: subColor, letterSpacing: '0.01em' }}>
+        Metabolic Plus
+      </div>
+    </div>
+  );
+}
+
+function TwinWordmark({ size = 15, color = '#2B2466' }) {
+  return (
+    <div style={{ fontFamily: 'Nunito', lineHeight: 1.1 }}>
+      <div style={{ fontSize: size, fontWeight: 900, color, letterSpacing: '-0.01em' }}>twin</div>
+      <div style={{ fontSize: size, fontWeight: 900, color, letterSpacing: '-0.01em' }}>health</div>
+    </div>
+  );
+}
+
+// ─── LOCKUP CARD WRAPPER ─────────────────────────────────────────────────────
+function LockupCard({ dark, width = 300, height = 130, children, tag }) {
+  const bg = dark ? '#2B2466' : '#FFFFFF';
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{
+        background: bg, borderRadius: 14, width, height,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        boxShadow: dark ? '0 4px 24px rgba(0,0,0,0.3)' : '0 2px 16px rgba(0,0,0,0.07)',
+        border: dark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #F0F0EE',
+        position: 'relative', overflow: 'hidden',
+      }}>
+        {children}
+        <div style={{
+          position: 'absolute', bottom: 8, right: 10,
+          fontSize: 8, letterSpacing: '0.06em', textTransform: 'uppercase', fontFamily: 'Manrope', fontWeight: 600,
+          color: dark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)',
+        }}>{dark ? 'Dark' : 'Light'}</div>
+      </div>
+      {tag && <div style={{ fontSize: 9, color: '#999', fontFamily: 'Manrope', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', paddingLeft: 2 }}>{tag}</div>}
+    </div>
+  );
+}
+
+// ─── DIVIDERS ────────────────────────────────────────────────────────────────
+function VLine({ dark }) {
+  return <div style={{ width: 1, height: 42, background: dark ? 'rgba(255,255,255,0.15)' : '#E2E2DF', margin: '0 20px', flexShrink: 0 }}/>;
+}
+function HLine({ dark }) {
+  return <div style={{ height: 1, width: 80, background: dark ? 'rgba(255,255,255,0.12)' : '#E8E8E6', margin: '2px auto' }}/>;
+}
+
+// ─── VARIANT 1: HORIZONTAL ───────────────────────────────────────────────────
+function V1({ dark }) {
+  const txtColor = dark ? '#FFF' : HE.black;
+  const subColor = dark ? 'rgba(255,255,255,0.35)' : '#AAA';
+  const twColor  = dark ? '#FFF' : TW.navy;
+  return (
+    <LockupCard dark={dark} width={340} height={120}>
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+        <HEMark size={46} color={dark ? '#FFF' : HE.black} bg={dark ? '#2B2466' : '#FFF'} />
+        <div style={{ width: 12 }}/>
+        <HEWordmark size={13} color={txtColor} subColor={subColor} />
+        <VLine dark={dark} />
+        <TwinMark size={46} />
+        <div style={{ width: 12 }}/>
+        <TwinWordmark size={13} color={twColor} />
+      </div>
+    </LockupCard>
+  );
+}
+
+// ─── VARIANT 2: PARTNERSHIP × ────────────────────────────────────────────────
+function V2({ dark }) {
+  const txtColor = dark ? '#FFF' : HE.black;
+  const subColor = dark ? 'rgba(255,255,255,0.35)' : '#AAA';
+  const twColor  = dark ? '#FFF' : TW.navy;
+  const xColor   = dark ? 'rgba(255,255,255,0.22)' : '#CACAC8';
+  return (
+    <LockupCard dark={dark} width={340} height={120}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <HEMark size={40} color={dark ? '#FFF' : HE.black} bg={dark ? '#2B2466' : '#FFF'} />
+          <HEWordmark size={12} color={txtColor} subColor={subColor} />
+        </div>
+        <div style={{ fontSize: 26, color: xColor, fontWeight: 200, fontFamily: 'Manrope', userSelect: 'none', lineHeight: 1, letterSpacing: '-0.03em' }}>×</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <TwinMark size={40} />
+          <TwinWordmark size={12} color={twColor} />
+        </div>
+      </div>
+    </LockupCard>
+  );
+}
+
+// ─── VARIANT 3: STACKED ──────────────────────────────────────────────────────
+function V3({ dark }) {
+  const txtColor = dark ? '#FFF' : HE.black;
+  const subColor = dark ? 'rgba(255,255,255,0.35)' : '#AAA';
+  const twColor  = dark ? '#FFF' : TW.navy;
+  return (
+    <LockupCard dark={dark} width={200} height={190}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
+          <HEMark size={38} color={dark ? '#FFF' : HE.black} bg={dark ? '#2B2466' : '#FFF'} />
+          <HEWordmark size={11} color={txtColor} subColor={subColor} />
+        </div>
+        <HLine dark={dark} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0' }}>
+          <TwinMark size={38} />
+          <TwinWordmark size={11} color={twColor} />
+        </div>
+      </div>
+    </LockupCard>
+  );
+}
+
+// ─── VARIANT 4: BADGE / PILL ─────────────────────────────────────────────────
+function V4({ dark }) {
+  const outerBg  = dark ? '#2B2466' : '#FFF';
+  const pillBg   = dark ? 'rgba(255,255,255,0.06)' : '#F5F5F3';
+  const pillBdr  = dark ? 'rgba(255,255,255,0.1)' : '#E4E4E2';
+  const txtColor = dark ? '#FFF' : HE.black;
+  const subColor = dark ? 'rgba(255,255,255,0.3)' : '#AAA';
+  const twColor  = dark ? '#FFF' : TW.navy;
+  const divColor = dark ? 'rgba(255,255,255,0.1)' : '#E4E4E2';
+  return (
+    <LockupCard dark={dark} width={340} height={130}>
+      <div style={{
+        background: pillBg, border: `1.5px solid ${pillBdr}`,
+        borderRadius: 60, padding: '13px 22px',
+        display: 'flex', alignItems: 'center', gap: 0,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <HEMark size={34} color={dark ? '#FFF' : HE.black} bg={dark ? 'rgba(0,0,0,0)' : '#F5F5F3'} />
+          <HEWordmark size={10.5} color={txtColor} subColor={subColor} />
+        </div>
+        <div style={{ width: 1, height: 30, background: divColor, margin: '0 16px' }}/>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <TwinMark size={34} />
+          <TwinWordmark size={10.5} color={twColor} />
+        </div>
+      </div>
+    </LockupCard>
+  );
+}
+
+// ─── VARIANT 5: SPLIT BANNER ─────────────────────────────────────────────────
+function V5({ dark }) {
+  const leftBg  = dark ? '#1E1A50' : '#F8F8F7';
+  const rightBg = dark ? '#2B2466' : '#EEF0F8';
+  const txtColor = dark ? '#FFF' : HE.black;
+  const subColor = dark ? 'rgba(255,255,255,0.35)' : '#AAA';
+  const twColor  = dark ? '#FFF' : TW.navy;
+  return (
+    <div style={{
+      borderRadius: 14, overflow: 'hidden', width: 380, height: 150, display: 'flex',
+      boxShadow: dark ? '0 4px 24px rgba(0,0,0,0.35)' : '0 2px 16px rgba(0,0,0,0.07)',
+      border: dark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #F0F0EE',
+    }}>
+      <div style={{ flex: 1, background: leftBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <HEMark size={44} color={dark ? '#FFF' : HE.black} bg={leftBg} />
+        <HEWordmark size={10} color={txtColor} subColor={subColor} />
+      </div>
+      <div style={{ width: 1, background: dark ? 'rgba(255,255,255,0.1)' : '#E4E4E2' }}/>
+      <div style={{ flex: 1, background: rightBg, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <TwinMark size={44} />
+        <TwinWordmark size={10} color={twColor} />
+      </div>
+    </div>
+  );
+}
+
+// ─── HE MARK COLOR VARIANTS ─────────────────────────────────────────────────
+const heColorVariants = [
+  { label: 'Original Black',    color: '#1A1A1A', bg: '#FFFFFF', cardBg: '#FFF' },
+  { label: 'Navy (Twin-match)', color: TW.navy,   bg: '#FFFFFF', cardBg: '#FFF' },
+  { label: 'White on Navy',     color: '#FFFFFF',  bg: TW.navy,   cardBg: TW.navy },
+  { label: 'White on Black',    color: '#FFFFFF',  bg: '#1A1A1A', cardBg: '#1A1A1A' },
+  { label: 'Coral on White',    color: TW.coral,   bg: '#FFFFFF', cardBg: '#FFF' },
+  { label: 'Blue on White',     color: TW.blue,    bg: '#FFFFFF', cardBg: '#FFF' },
+];
+
+// ─── MOBILE PHONE FRAME ──────────────────────────────────────────────────────
+function PhoneFrame({ children, label }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+      <div style={{
+        width: 138, height: 248,
+        borderRadius: 20, border: '2.5px solid #1A1A1A',
+        overflow: 'hidden', position: 'relative',
+        boxShadow: '0 6px 28px rgba(0,0,0,0.18)',
+        background: TW.navy,
+      }}>
+        {/* Status bar */}
+        <div style={{ height: 20, background: 'rgba(0,0,0,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 10px' }}>
+          <div style={{ fontSize: 7, color: 'rgba(255,255,255,0.7)', fontFamily: 'Manrope', fontWeight: 600 }}>9:04</div>
+          <div style={{ width: 20, height: 5, borderRadius: 2, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 12, height: 3, borderRadius: 1.5, background: 'rgba(255,255,255,0.5)' }}/>
+          </div>
+        </div>
+        <div style={{ height: 'calc(100% - 20px)', overflow: 'hidden' }}>
+          {children}
+        </div>
+      </div>
+      <div style={{ fontSize: 9.5, color: '#777', fontFamily: 'Manrope', fontWeight: 700, textAlign: 'center', maxWidth: 138, letterSpacing: '0.01em' }}>{label}</div>
+    </div>
+  );
+}
+
+// ─── MOBILE SCREENS ─────────────────────────────────────────────────────────
+function SplashScreenLight() {
+  return (
+    <div style={{ height: '100%', background: '#FFF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, padding: 16 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+        <HEMark size={52} color={HE.black} bg="#FFF" />
+        <HEWordmark size={12} color={HE.black} subColor="#AAA" />
+      </div>
+      <div style={{ height: 1, width: 50, background: '#E8E8E8' }}/>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
+        <TwinMark size={48} />
+        <TwinWordmark size={12} color={TW.navy} />
+      </div>
+    </div>
+  );
+}
+
+function SplashScreenDark() {
+  return (
+    <div style={{ height: '100%', background: TW.navy, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, padding: 16 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+        <HEMark size={52} color="#FFFFFF" bg={TW.navy} />
+        <div style={{ fontFamily: 'Manrope', textAlign: 'center' }}>
+          <div style={{ fontSize: 12, fontWeight: 800, color: '#FFF', letterSpacing: '-0.02em' }}>Humanedge</div>
+          <div style={{ fontSize: 8, fontWeight: 500, color: 'rgba(255,255,255,0.38)', letterSpacing: '0.01em' }}>Metabolic Plus</div>
+        </div>
+      </div>
+      <div style={{ height: 1, width: 50, background: 'rgba(255,255,255,0.12)' }}/>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
+        <TwinMark size={48} />
+        <div style={{ fontFamily: 'Nunito', textAlign: 'center' }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: '#FFF', letterSpacing: '-0.01em' }}>twin health</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LoginScreen() {
+  return (
+    <div style={{ height: '100%', background: TW.navy, display: 'flex', flexDirection: 'column', padding: '14px 14px 12px', gap: 0 }}>
+      {/* Co-brand header: × format */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 18 }}>
+        <HEMark size={26} color="#FFF" bg={TW.navy} />
+        <div style={{ width: 1, height: 18, background: 'rgba(255,255,255,0.15)' }}/>
+        <TwinMark size={26} />
+      </div>
+      <div style={{ fontFamily: 'Nunito', fontSize: 14, fontWeight: 900, color: '#FFF', textAlign: 'center', marginBottom: 4 }}>Welcome back</div>
+      <div style={{ fontFamily: 'Manrope', fontSize: 7.5, color: 'rgba(255,255,255,0.4)', textAlign: 'center', marginBottom: 14 }}>Sign in to continue your health journey</div>
+      {/* Fields */}
+      {['Email', 'Password'].map((p, i) => (
+        <div key={i} style={{ background: 'rgba(255,255,255,0.08)', borderRadius: 8, padding: '8px 10px', marginBottom: 8, fontFamily: 'Manrope', fontSize: 8.5, color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}>{p}</div>
+      ))}
+      <div style={{ flex: 1 }}/>
+      {/* CTA */}
+      <div style={{ background: TW.magenta, borderRadius: 22, padding: '9px', textAlign: 'center', fontFamily: 'Nunito', fontSize: 10, color: '#FFF', fontWeight: 800, textDecoration: 'underline', marginBottom: 6 }}>Log in</div>
+      <div style={{ fontFamily: 'Manrope', fontSize: 7.5, color: 'rgba(255,255,255,0.4)', textAlign: 'center' }}>Forgot password?</div>
+    </div>
+  );
+}
+
+function AppHeaderScreen() {
+  return (
+    <div style={{ height: '100%', background: '#F5F5F3', display: 'flex', flexDirection: 'column' }}>
+      {/* Header with co-brand pill */}
+      <div style={{ background: '#FFF', padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #F0F0EE' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#F5F5F3', borderRadius: 20, padding: '4px 10px 4px 6px', border: '1px solid #EAEAE8' }}>
+          <HEMark size={18} color={HE.black} bg="#F5F5F3" />
+          <div style={{ width: 1, height: 12, background: '#E0E0E0' }}/>
+          <TwinMark size={18} />
+        </div>
+        <div style={{ width: 22, height: 22, borderRadius: 11, background: '#EEE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ fontSize: 8, color: '#888', fontFamily: 'Manrope' }}>•••</div>
+        </div>
+      </div>
+      {/* Content */}
+      <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ fontFamily: 'Manrope', fontSize: 9, fontWeight: 700, color: '#1A1A1A', marginBottom: 2 }}>Today's plan</div>
+        {['Breakfast log', 'Morning walk', 'Medication'].map((item, i) => (
+          <div key={i} style={{ background: '#FFF', borderRadius: 7, padding: '7px 9px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ fontFamily: 'Manrope', fontSize: 8, fontWeight: 600, color: '#333' }}>{item}</div>
+            <div style={{ width: 14, height: 14, borderRadius: 7, background: i === 0 ? TW.green : '#EEE' }}/>
+          </div>
+        ))}
+        <div style={{ background: TW.navy, borderRadius: 7, padding: '8px 9px', marginTop: 2 }}>
+          <div style={{ fontFamily: 'Manrope', fontSize: 7.5, fontWeight: 600, color: 'rgba(255,255,255,0.6)' }}>Daily score</div>
+          <div style={{ fontFamily: 'Manrope', fontSize: 14, fontWeight: 800, color: '#FFF' }}>87<span style={{ fontSize: 7, opacity: 0.5 }}>/100</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── SECTION HEADER ──────────────────────────────────────────────────────────
+function SectionHead({ num, title, sub }) {
+  return (
+    <div style={{ marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+        <span style={{ fontSize: 10, fontWeight: 800, color: TW.magenta, fontFamily: 'Manrope', letterSpacing: '0.1em' }}>{num}</span>
+        <span style={{ fontSize: 20, fontWeight: 800, color: '#1A1A1A', fontFamily: 'Manrope', letterSpacing: '-0.02em' }}>{title}</span>
+      </div>
+      <div style={{ fontSize: 11.5, color: '#888', fontFamily: 'Manrope' }}>{sub}</div>
+    </div>
+  );
+}
+
+function RowBlock({ num, title, sub, usage, ratio, children }) {
+  return (
+    <div style={{ marginBottom: 48 }}>
+      <SectionHead num={`0${num}`} title={title} sub={sub} />
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+        <Tag label={`Use: ${usage}`} />
+        <Tag label={`Ratio: ${ratio}`} />
+      </div>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Tag({ label }) {
+  return (
+    <span style={{ background: '#FFF', border: '1px solid #E8E8E6', borderRadius: 20, padding: '3px 10px', fontSize: 10, fontFamily: 'Manrope', fontWeight: 600, color: '#666' }}>{label}</span>
+  );
+}
+
+// ─── USAGE TABLE ─────────────────────────────────────────────────────────────
+const usageData = [
+  { num: '01', name: 'Horizontal', uses: ['Landing page header', 'Email footer', 'Web navigation', 'Desktop app header'] },
+  { num: '02', name: 'Partnership ×', uses: ['App onboarding', 'Press & PR materials', 'Social media', 'Co-brand announcements'] },
+  { num: '03', name: 'Stacked', uses: ['Mobile splash screen', 'Portrait banners', 'App icon context', 'Narrow spaces'] },
+  { num: '04', name: 'Badge / Pill', uses: ['Ad banners', 'Marketing emails', 'App store screens', 'Cards & thumbnails'] },
+  { num: '05', name: 'Split Banner', uses: ['Hero banner sections', 'Partnership pages', 'Print collateral', 'Event signage'] },
+];
+
+// ─── APP ─────────────────────────────────────────────────────────────────────
+function App() {
+  return (
+    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '44px 36px 100px' }}>
+
+      {/* ── PAGE HEADER ── */}
+      <div style={{ marginBottom: 52 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10 }}>
+          <HEMark size={36} color={HE.black} bg="#EFEEEB" />
+          <div style={{ width: 1, height: 28, background: '#C8C8C4' }}/>
+          <TwinMark size={36} />
+        </div>
+        <div style={{ fontSize: 30, fontWeight: 800, color: '#1A1A1A', fontFamily: 'Manrope', letterSpacing: '-0.03em' }}>
+          HumanEdge × Twin Health
+        </div>
+        <div style={{ fontSize: 13, color: '#888', fontFamily: 'Manrope', marginTop: 5 }}>
+          Co-Brand Lockup System · 5 variants · Light + Dark · Mobile contexts
+        </div>
+      </div>
+
+      {/* ── SPACING SYSTEM ── */}
+      <div style={{ background: '#FFF', borderRadius: 12, padding: '18px 20px', marginBottom: 48, border: '1px solid #EAEAE8', display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+        {[
+          ['Logo size ratio', '1 : 1  (equal height always)'],
+          ['Mark → wordmark', '10–12px gap'],
+          ['Between logos', '20–24px each side of divider'],
+          ['Outer padding', '24px minimum clearspace'],
+          ['Divider opacity', '15% dark · 30% light'],
+          ['Min mark size', '24px (do not scale below)'],
+        ].map(([k, v], i) => (
+          <div key={i} style={{ minWidth: 155 }}>
+            <div style={{ fontSize: 9, fontWeight: 700, color: '#AAA', fontFamily: 'Manrope', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 2 }}>{k}</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: '#1A1A1A', fontFamily: 'Manrope' }}>{v}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── SECTION A: LOCKUP VARIANTS ── */}
+      <div style={{ fontSize: 11, fontWeight: 700, color: TW.magenta, fontFamily: 'Manrope', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 28 }}>A — Lockup Variants</div>
+
+      <RowBlock num={1} title="Horizontal Lockup" sub="Mark + wordmark side by side, thin 1px divider, both logos equal height" usage="Landing page, email footer, web nav" ratio="1:1 equal height">
+        <V1 dark={false} />
+        <V1 dark={true} />
+      </RowBlock>
+
+      <RowBlock num={2} title="Partnership ×" sub="Clean × symbol — equal partnership, no hierarchy implied" usage="App onboarding, press materials, social" ratio="1:1 equal height">
+        <V2 dark={false} />
+        <V2 dark={true} />
+      </RowBlock>
+
+      <RowBlock num={3} title="Stacked / Mobile-first" sub="Vertical center-aligned, hairline rule separator, equal mark sizes" usage="App splash, portrait banners, narrow contexts" ratio="1:1 equal size, centered">
+        <V3 dark={false} />
+        <V3 dark={true} />
+      </RowBlock>
+
+      <RowBlock num={4} title="Badge / Pill" sub="Contained pill — compact co-brand stamp for marketing and ads" usage="Ad banners, marketing emails, app store, cards" ratio="Equal weight inside pill">
+        <V4 dark={false} />
+        <V4 dark={true} />
+      </RowBlock>
+
+      <RowBlock num={5} title="Split / Hero Banner" sub="50/50 left–right composition, subtle tone differentiation per side" usage="Hero banners, partnership pages, print, signage" ratio="50 / 50 balanced split">
+        <V5 dark={false} />
+        <V5 dark={true} />
+      </RowBlock>
+
+      {/* ── SECTION B: HE MARK COLOUR VARIANTS ── */}
+      <div style={{ fontSize: 11, fontWeight: 700, color: TW.magenta, fontFamily: 'Manrope', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 20 }}>B — HumanEdge Mark · Color Variants</div>
+      <div style={{ fontSize: 11.5, color: '#888', fontFamily: 'Manrope', marginBottom: 20 }}>Adapting the mark to different co-brand contexts — dark backgrounds, Twin Health palette, accent treatments</div>
+      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 56 }}>
+        {heColorVariants.map((v, i) => (
+          <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
+            <div style={{
+              background: v.cardBg, borderRadius: 12, width: 130, height: 100,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8,
+              boxShadow: '0 2px 12px rgba(0,0,0,0.09)',
+              border: v.cardBg === '#FFF' ? '1px solid #F0F0EE' : 'none',
+            }}>
+              <HEMark size={44} color={v.color} bg={v.bg} />
+              <div style={{ fontFamily: 'Manrope', fontSize: 9, fontWeight: 700, color: v.color === '#FFFFFF' ? '#FFF' : v.color, textAlign: 'center' }}>
+                Humanedge
+              </div>
+            </div>
+            <div style={{ fontSize: 9, color: '#888', fontFamily: 'Manrope', fontWeight: 600, textAlign: 'center', maxWidth: 130 }}>{v.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* ── SECTION C: MOBILE APP CONTEXTS ── */}
+      <div style={{ fontSize: 11, fontWeight: 700, color: TW.magenta, fontFamily: 'Manrope', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 20 }}>C — Mobile App Contexts</div>
+      <div style={{ fontSize: 11.5, color: '#888', fontFamily: 'Manrope', marginBottom: 24 }}>
+        Co-branding inside the Twin Health app — matching the actual app's deep purple-navy (#2B2466) brand, magenta CTAs, and rounded Nunito wordmark
+      </div>
+      <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 56 }}>
+        <PhoneFrame label="Splash · Light">
+          <SplashScreenLight />
+        </PhoneFrame>
+        <PhoneFrame label="Splash · Dark (Navy)">
+          <SplashScreenDark />
+        </PhoneFrame>
+        <PhoneFrame label="Login Screen · × Format">
+          <LoginScreen />
+        </PhoneFrame>
+        <PhoneFrame label="App Header · Badge Pill">
+          <AppHeaderScreen />
+        </PhoneFrame>
+      </div>
+
+      {/* ── SECTION D: USAGE TABLE ── */}
+      <div style={{ fontSize: 11, fontWeight: 700, color: TW.magenta, fontFamily: 'Manrope', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 20 }}>D — Usage Recommendations</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))', gap: 10 }}>
+        {usageData.map((item, i) => (
+          <div key={i} style={{ background: '#FFF', borderRadius: 10, padding: '14px 16px', border: '1px solid #EAEAE8' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
+              <span style={{ fontSize: 9, fontWeight: 800, color: TW.magenta, fontFamily: 'Manrope' }}>{item.num}</span>
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: '#1A1A1A', fontFamily: 'Manrope' }}>{item.name}</span>
+            </div>
+            {item.uses.map((u, j) => (
+              <div key={j} style={{ fontSize: 10, color: '#666', fontFamily: 'Manrope', marginBottom: 4, paddingLeft: 1, lineHeight: 1.4 }}>· {u}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
